@@ -16,6 +16,15 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 
+// Health check endpoint
+app.get("/api/v1/health", (_req, res) => {
+    res.status(200).json({
+        status: "ok",
+        timestamp: new Date().toISOString(),
+        uptime: process.uptime(),
+    });
+});
+
 // Routes
 
 // Authentication routes
